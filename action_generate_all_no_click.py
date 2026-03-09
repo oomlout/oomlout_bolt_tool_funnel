@@ -18,13 +18,13 @@ def main(**kwargs):
     
 
     #run build oomp
-    if True:
+    if False:
         import action_build_oomp
         kwargs2 = copy.deepcopy(kwargs)
         action_build_oomp.main(**kwargs2)
 
     #run oolc process
-    if True:        
+    if False:        
         if not os.path.exists("temporary"):
             os.makedirs("temporary")   
         
@@ -45,7 +45,7 @@ def main(**kwargs):
         oolc_process.main(**kwargs)
 
     #run action_generate_all_no_click
-    if True:        
+    if False:        
         import action_generate_resolutions_overwrite
         action_generate_resolutions_overwrite.main(**kwargs)
         import action_generate_readme_outputs_overwrite

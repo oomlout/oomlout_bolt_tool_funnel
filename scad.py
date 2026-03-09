@@ -186,6 +186,19 @@ def get_funnels_verbose():
     funnel["funnel_extra"] = "food_coffee_ground_funnel"
     funnels.append(copy.deepcopy(funnel))  # add a copy for the next one
 
+    #powder coating
+    
+    funnel = {}
+    funnel["funnel_bottom_radius"] = 45/2
+    funnel["funnel_flare"] = 60/2
+    funnel["funnel_height"] = 30
+    funnel["funnel_height_bottom_tube"] = 15
+    funnel["funnel_wall_thickness"] = 2
+    funnel["funnel_extra"] = "powder_coat_shaker_funnel"
+    funnels.append(copy.deepcopy(funnel))  # add a copy for the next one
+
+
+
      #toner cartridge to smaller bottle
     funnel = {}
     funnel["funnel_bottom_radius"] = 90/2

@@ -24,7 +24,7 @@ def make_parts(**kwargs):
 
     #run oomp
     oomp_run = kwargs.get("oomp_run", False)
-    if kwargs.get("oomp_run", False):
+    if False:
         import action_build_oomp
         action_build_oomp.main()
 
