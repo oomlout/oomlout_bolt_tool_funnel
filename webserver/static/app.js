@@ -40,7 +40,7 @@ document.querySelectorAll('.inline').forEach(box => {
       try {
         const response = await fetch('/api/funnels/' + encodeURIComponent(box.dataset.name), {method:'PATCH', headers:{'Content-Type':'application/json','X-CSRF-Token':token}, body:JSON.stringify({field:box.dataset.field,value:input.type === 'number' ? Number(input.value) : input.value.trim()})});
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Save failed');
-        box.dataset.value = data[box.dataset.field] ?? ''; view.querySelector('span').textContent = data[box.dataset.field] || (input.type === 'text' ? 'Add a name' : data[box.dataset.field]); box.closest('.card').querySelector('h3').textContent = data.part_id.replaceAll('_', ' '); close(); status.textContent = 'Saved';
+        box.dataset.value = data[box.dataset.field] ?? ''; view.querySelector('span').textContent = data[box.dataset.field] || (input.type === 'text' ? 'Add a name' : data[box.dataset.field]); const card = box.closest('.card'); card.querySelector('h3').textContent = data.part_id.replaceAll('_', ' '); const derivedFlare = card.querySelector('[data-derived-flare]'); if (derivedFlare) derivedFlare.textContent = data.flare; close(); status.textContent = 'Saved';
       } catch (error) { status.textContent = error.message; save.disabled = cancel.disabled = input.disabled = false; input.focus(); }
     };
     save.onclick = commit; input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } if (e.key === 'Escape') close(); };
@@ -50,6 +50,7 @@ const form = document.querySelector('#create-form'), fields = document.querySele
 function showFields() {
   fields.replaceChildren();
   Object.entries(schemas[form.elements.type.value]).forEach(([key, value]) => {
+    if (form.elements.type.value === 'gridfinity' && key === 'flare') return;
     const label = document.createElement('label'); label.textContent = key.replaceAll('_', ' ');
     const input = document.createElement('input'); input.type = 'number'; input.step = 'any'; input.required = true; input.name = key; input.value = value; label.append(input); fields.append(label);
   });
@@ -58,7 +59,7 @@ form.elements.type.addEventListener('change', showFields); showFields();
 form.addEventListener('submit', async e => {
   e.preventDefault(); const status = form.querySelector('.form-status'); status.textContent = 'Saving…';
   const data = {name:form.elements.name.value, type:form.elements.type.value, taxonomy_name:form.elements.taxonomy_name.value.trim()};
-  Object.keys(schemas[data.type]).forEach(key => data[key] = Number(form.elements[key].value));
+  Object.keys(schemas[data.type]).forEach(key => { if (data.type !== 'gridfinity' || key !== 'flare') data[key] = Number(form.elements[key].value); });
   let saved = false;
   const submit = form.querySelector('button[type=submit]'); submit.disabled = true;
   try {

@@ -1,4 +1,5 @@
 import tempfile
+import math
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -20,7 +21,10 @@ class FunnelTests(unittest.TestCase):
         folder = Path(self.temp.name)/'parts'/'gridfinity_1x1_test_grid'
         self.assertEqual(yaml.safe_load((folder/'working.yaml').read_text())['grid_x'], 1)
         self.assertEqual(yaml.safe_load((folder/'working.yaml').read_text())['taxonomy']['size'], '1x1')
-        self.assertIn('slab(36.5,36.5,3,4+0.1)', (folder/'3dpr.scad').read_text())
+        source = (folder/'3dpr.scad').read_text()
+        self.assertIn('loft(34.9,34.9,0.8,0.8,0.8)', source)
+        self.assertIn('loft(36.5,36.5,1.6,2.15,2.151)', source)
+        self.assertTrue((folder/'dimensioned.png').is_file())
         before = (folder/'dimensioned.pdf').read_bytes()
         working.run(config=self.path, output=Path(self.temp.name)/'parts', generate_stl=False)
         self.assertEqual((folder/'dimensioned.pdf').read_bytes(), before)
@@ -39,12 +43,20 @@ class FunnelTests(unittest.TestCase):
         self.assertEqual(funnel_config.taxonomy(item), {'type':'gridfinity','size':'1x1','name':'coffee'})
     def test_dimensioned_drawing_matches_model_dimensions(self):
         d = working_svg.dimensions({**self.items[0], 'grid_x':2})
-        self.assertAlmostEqual(d['top_width'], 102.5)
-        self.assertAlmostEqual(d['top_depth'], 60.5)
-        self.assertEqual(d['total_height'], 29)
+        self.assertAlmostEqual(d['top_width'], 129.22)
+        self.assertAlmostEqual(d['top_depth'], 87.22)
+        self.assertEqual(d['total_height'], 29.75)
         svg = working_svg.drawing(self.items[0])
         self.assertIn('width="210mm" height="297mm"', svg)
         self.assertIn('CENTRE SECTION', svg)
+        self.assertIn('FOOT PROFILE / ENLARGED', svg)
+    def test_gridfinity_flare_is_moderate_and_derived(self):
+        for height in (25, 30, 45, 50):
+            item = funnel_config.validate({**self.items[0], 'height':height, 'flare':1})
+            angle = math.degrees(math.atan(item['flare'] / (height - 0.1)))
+            self.assertLessEqual(angle, 43)
+            self.assertGreater(angle, 42.97)
+        self.assertEqual(funnel_config.validate({k:v for k,v in self.items[0].items() if k != 'flare'})['flare'], 23.21)
     def test_web_csrf_create_edit_and_failure(self):
         # The app imports load/save directly, so bind both to a temporary file.
         with patch('webserver.app.load', side_effect=lambda: funnel_config.load(self.path)), patch('webserver.app.save', side_effect=lambda items: funnel_config.save(items, self.path)):
@@ -55,7 +67,9 @@ class FunnelTests(unittest.TestCase):
             headers = {'X-CSRF-Token': token}
             response = client.patch('/api/funnels/test_grid', headers=headers, json={'field':'height','value':35})
             self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.get_json()['flare'], funnel_config.gridfinity_flare(35))
             self.assertEqual(funnel_config.load(self.path)[0]['height'], 35)
+            self.assertEqual(client.patch('/api/funnels/test_grid', headers=headers, json={'field':'flare','value':5}).status_code, 400)
             response = client.patch('/api/funnels/test_grid', headers=headers, json={'field':'height','value':-1})
             self.assertEqual(response.status_code, 400)
             self.assertEqual(funnel_config.load(self.path)[0]['height'], 35)

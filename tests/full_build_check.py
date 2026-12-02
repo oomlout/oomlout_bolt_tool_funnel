@@ -35,6 +35,7 @@ try:
         page.locator('input[name=name]').fill(record['name'])
         page.locator('input[name=taxonomy_name]').fill(record['taxonomy_name'])
         page.locator('select[name=type]').select_option('gridfinity')
+        assert page.locator('#create-form input[name=flare]').count()==0
         page.locator('input[name=grid_x]').fill('2')
         page.locator('#create-form button[type=submit]').click()
         page.locator('h3').filter(has_text='created from web').wait_for(timeout=240000)
@@ -44,6 +45,12 @@ try:
         category.locator('input').fill('coffee_bins')
         category.locator('input').press('Enter')
         category.locator('.status').get_by_text('Saved',exact=True).wait_for()
+        height=card.locator('[data-field=height]')
+        height.locator('.value').click()
+        height.locator('input').fill('30')
+        height.locator('input').press('Enter')
+        height.locator('.status').get_by_text('Saved',exact=True).wait_for()
+        assert card.locator('[data-derived-flare]').inner_text()=='27.88'
         page.locator('#build').click()
         page.locator('#build-status').get_by_text('Models, drawings and documentation generated.',exact=False).wait_for(timeout=240000)
         assert not errors, errors
@@ -52,17 +59,18 @@ finally:
     server.shutdown()
 state=client.get('/api/build').get_json()
 assert state['state']=='done', state
-folder=Path('parts_funnels/gridfinity_2x1_created_from_web')
-for filename in ('working.yaml','3dpr.scad','3dpr.stl','dimensioned.svg','dimensioned.pdf','3dpr_presentation.png','README.md'):
+folder=Path('parts/gridfinity_2x1_created_from_web')
+for filename in ('working.yaml','3dpr.scad','3dpr.stl','dimensioned.svg','dimensioned.pdf','dimensioned.png','3dpr_presentation.png','README.md'):
     assert (folder/filename).is_file(), filename
 assert yaml.safe_load((folder/'working.yaml').read_text())['grid_x']==2
 mesh=trimesh.load_mesh(folder/'3dpr.stl')
 assert mesh.is_watertight and len(mesh.split())==1 and mesh.volume>0
-assert tuple(round(v,1) for v in mesh.extents)==(102.5,60.5,29.0)
+assert tuple(round(v,2) for v in mesh.extents)==(138.56,96.56,34.75)
 assert 'width="210mm" height="297mm"' in (folder/'dimensioned.svg').read_text()
 with Image.open(folder/'3dpr_presentation.png') as image: assert image.size==(1600,1000)
-assert 'gridfinity_2x1_created_from_web' in Path('navigation_funnels/gridfinity/2x1/coffee_bins/README.md').read_text()
+assert 'gridfinity_2x1_created_from_web' in Path('navigation_oobb/gridfinity/2x1/coffee_bins/README.md').read_text()
 assert yaml.safe_load((folder/'working.yaml').read_text())['taxonomy']['name']=='coffee_bins'
+assert yaml.safe_load((folder/'working.yaml').read_text())['flare']==27.88
 assert any(item['name']=='created_from_web' and item['taxonomy_name']=='coffee_bins' for item in yaml.safe_load(Path('config/funnels.yaml').read_text())['funnels'])
 assert 'dimensioned.pdf' in (folder/'README.md').read_text()
 assert client.get('/files/created_from_web/dimensioned.pdf').status_code==200

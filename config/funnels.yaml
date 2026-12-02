@@ -3,53 +3,53 @@ funnels:
   type: gridfinity
   grid_x: 1
   grid_y: 1
-  flare: 12
   height: 25
   wall: 1.6
   clearance: 0.35
+  flare: 23.21
 - name: gridfinity_2x1
   type: gridfinity
   grid_x: 2
   grid_y: 1
-  flare: 12
   height: 25
   wall: 1.6
   clearance: 0.35
+  flare: 23.21
 - name: gridfinity_2x2
   type: gridfinity
   grid_x: 2
   grid_y: 2
-  flare: 15
   height: 30
   wall: 1.6
   clearance: 0.35
+  flare: 27.88
 - name: gridfinity_1x1_tall
   type: gridfinity
   taxonomy_name: tall
   grid_x: 1
   grid_y: 1
-  flare: 20
   height: 45
   wall: 1.6
   clearance: 0.35
+  flare: 41.86
 - name: gridfinity_2x1_tall
   type: gridfinity
   taxonomy_name: tall
   grid_x: 2
   grid_y: 1
-  flare: 20
   height: 45
   wall: 1.6
   clearance: 0.35
+  flare: 41.86
 - name: gridfinity_2x2_tall
   type: gridfinity
   taxonomy_name: tall
   grid_x: 2
   grid_y: 2
-  flare: 22
   height: 50
   wall: 1.6
   clearance: 0.35
+  flare: 46.53
 - name: general_circle
   type: circle
   bottom_radius: 15

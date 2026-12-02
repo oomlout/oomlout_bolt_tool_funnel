@@ -29,7 +29,7 @@ def protect():
 def index():
     session.setdefault('csrf', secrets.token_urlsafe(32))
     items = load()
-    rendered = {item['name'] for item in items if (ROOT/'parts_funnels'/part_id(item)/'3dpr_presentation.png').is_file()}
+    rendered = {item['name'] for item in items if (ROOT/'parts'/part_id(item)/'3dpr_presentation.png').is_file()}
     identifiers = {item['name']: part_id(item) for item in items}
     return render_template('index.html', items=items, schemas=SCHEMAS, csrf=session['csrf'], rendered=rendered, identifiers=identifiers)
 
@@ -57,6 +57,7 @@ def update(name):
             if item is None: abort(404)
             field = payload['field']
             if field not in SCHEMAS[item['type']] and field != 'taxonomy_name': raise ValueError('This field cannot be edited')
+            if field == 'flare' and item['type'] == 'gridfinity': raise ValueError('Gridfinity flare is calculated from height')
             item[field] = payload['value']
             item = validate(item)
             save(items)
@@ -67,15 +68,15 @@ def update(name):
 @app.get('/files/<name>/<filename>')
 def part_file(name, filename):
     item = next((item for item in load() if item['name'] == name), None)
-    if filename not in ('3dpr.stl', '3dpr.scad', 'working.yaml', 'dimensioned.svg', 'dimensioned.pdf', '3dpr_presentation.png') or item is None:
+    if filename not in ('3dpr.stl', '3dpr.scad', 'working.yaml', 'dimensioned.svg', 'dimensioned.pdf', 'dimensioned.png', '3dpr_presentation.png') or item is None:
         abort(404)
-    return send_from_directory(ROOT / 'parts_funnels' / part_id(item), filename, as_attachment=True)
+    return send_from_directory(ROOT / 'parts' / part_id(item), filename, as_attachment=True)
 
 @app.get('/preview/<name>')
 def preview(name):
     item = next((item for item in load() if item['name'] == name), None)
     if item is None: abort(404)
-    return send_from_directory(ROOT / 'parts_funnels' / part_id(item), '3dpr_presentation.png')
+    return send_from_directory(ROOT / 'parts' / part_id(item), '3dpr_presentation.png')
 
 @app.get('/api/build')
 def build_state():

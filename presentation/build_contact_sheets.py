@@ -17,7 +17,7 @@ def main():
         canvas=Image.new('RGB',(cols*cellw,math.ceil(len(items)/cols)*cellh),'#e9ebe8')
         draw=ImageDraw.Draw(canvas)
         for i,item in enumerate(items):
-            folder=ROOT/'parts_funnels'/part_id(item)
+            folder=ROOT/'parts'/part_id(item)
             if mode=='renders': source=folder/'3dpr_presentation.png'
             else:
                 prefix=temporary/part_id(item)

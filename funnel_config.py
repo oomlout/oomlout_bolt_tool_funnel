@@ -8,10 +8,29 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / 'config' / 'funnels.yaml'
+GRIDFINITY_OVERHANG_DEGREES = 43
+
+def gridfinity_flare(height):
+    """Per-side flare at 43° from vertical, rounded down to 0.01 mm.
+
+    The OpenSCAD hull joins 0.1 mm slabs, so its outside slope has a
+    vertical run of height - 0.1 mm rather than the nominal height.
+    """
+    return math.floor((height - 0.1) * math.tan(math.radians(GRIDFINITY_OVERHANG_DEGREES)) * 100) / 100
+
+def gridfinity_profile(item):
+    """Continuous perimeter matching the standard Gridfinity foot profile."""
+    clearance = item['clearance']
+    bottom_w = 42 * item['grid_x'] - 6.4 - 2 * clearance
+    bottom_d = 42 * item['grid_y'] - 6.4 - 2 * clearance
+    return {'bottom_width': bottom_w, 'bottom_depth': bottom_d,
+            'top_width': bottom_w + 5.9, 'top_depth': bottom_d + 5.9,
+            'bottom_radius': 0.8, 'top_radius': 3.75, 'height': 4.75}
+
 SCHEMAS = {
     'circle': {'bottom_radius': 15, 'flare': 30, 'height': 30, 'tube_height': 15, 'wall': 1.6},
     'rounded_rectangle': {'bottom_width': 40, 'bottom_length': 30, 'flare': 25, 'height': 30, 'tube_height': 15, 'wall': 1.6},
-    'gridfinity': {'grid_x': 1, 'grid_y': 1, 'flare': 12, 'height': 25, 'wall': 1.6, 'clearance': 0.35},
+    'gridfinity': {'grid_x': 1, 'grid_y': 1, 'flare': gridfinity_flare(25), 'height': 25, 'wall': 1.6, 'clearance': 0.35},
 }
 
 def part_id(item):
@@ -41,7 +60,9 @@ def validate(item):
     if kind not in SCHEMAS:
         raise ValueError('Unknown funnel type')
     required = {'name', 'type', *SCHEMAS[kind]}
-    if not required <= set(item) or set(item) - required - {'taxonomy_name'}:
+    if kind == 'gridfinity': required.remove('flare')
+    allowed = required | {'taxonomy_name'} | ({'flare'} if kind == 'gridfinity' else set())
+    if not required <= set(item) or set(item) - allowed:
         raise ValueError('Parameters do not match the selected type')
     result = {'name': name, 'type': kind}
     category = item.get('taxonomy_name', '')
@@ -52,6 +73,10 @@ def validate(item):
     if category:
         result['taxonomy_name'] = category
     for key in SCHEMAS[kind]:
+        if kind == 'gridfinity' and key == 'flare':
+            if key in item and (isinstance(item[key], bool) or not isinstance(item[key], (int, float)) or not math.isfinite(item[key])):
+                raise ValueError('flare must be a finite number')
+            continue
         value = item[key]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ValueError(f'{key} must be a finite number')
@@ -65,6 +90,8 @@ def validate(item):
         elif not 0.3 <= value <= 300:
             raise ValueError(f'{key} must be between 0.3 and 300 mm')
         result[key] = value
+    if kind == 'gridfinity':
+        result['flare'] = gridfinity_flare(result['height'])
     if kind == 'circle' and result['wall'] >= result['bottom_radius']:
         raise ValueError('Wall must be smaller than the bottom radius')
     if kind == 'rounded_rectangle' and 2 * result['wall'] >= min(result['bottom_width'], result['bottom_length']):

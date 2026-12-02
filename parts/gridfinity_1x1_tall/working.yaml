@@ -1,0 +1,14 @@
+name: gridfinity_1x1_tall
+type: gridfinity
+taxonomy_name: tall
+grid_x: 1
+grid_y: 1
+height: 45
+wall: 1.6
+clearance: 0.35
+flare: 41.86
+part_id: gridfinity_1x1_tall
+taxonomy:
+  type: gridfinity
+  size: 1x1
+  name: tall

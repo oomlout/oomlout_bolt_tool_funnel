@@ -88,6 +88,8 @@ Part ID: `{identifier}`. Record name: `{item['name']}`. Taxonomy: `{category['ty
 
 The overall envelope on the image is measured from the mesh. Flare is the increase on each side. Physical fit has not been tested. The [A4 dimensioned drawing (PDF)](dimensioned.pdf) and [editable SVG](dimensioned.svg) give nominal dimensions.
 
+[![Dimensioned A4 drawing of {identifier}](dimensioned.png)](dimensioned.pdf)
+
 <details><summary>Source parameters</summary>
 
 ```yaml
@@ -107,7 +109,7 @@ No assembly is required.
 
 def root_readme(items):
     example = next((item for item in items if item['name'] == 'gridfinity_1x1'), items[0] if items else None)
-    hero = (f"[![Generated views of {part_id(example)}](parts_funnels/{part_id(example)}/3dpr_presentation.png)](parts_funnels/{part_id(example)}/)" if example else 'No funnel definitions are configured yet.')
+    hero = (f"[![Generated views of {part_id(example)}](parts/{part_id(example)}/3dpr_presentation.png)](parts/{part_id(example)}/)" if example else 'No funnel definitions are configured yet.')
     return f'''# Parametric 3D-printable funnels
 
 AI-generated images and instructions. Errors possible.
@@ -122,7 +124,7 @@ This is an entirely AI-generated coding project. The generated outputs are inclu
 
 ## Details
 
-The catalogue contains {len(items)} definitions. Browse [funnels by type](navigation_funnels/), then by Gridfinity size and optional taxonomy name. Gridfinity part names include the grid size; a design's YAML record name remains stable when its dimensions change. All dimensions are in millimetres; flare is added on each side of the bottom opening. Gridfinity versions have a 4 mm deep insert intended to fit at the bin's stacking lip. The default clearance is 0.35 mm per side. Check a physical print against your bin before relying on the fit.
+The catalogue contains {len(items)} definitions. Browse [funnels by type](navigation_oobb/), then by Gridfinity size and optional taxonomy name. Gridfinity part names include the grid size; a design's YAML record name remains stable when its dimensions change. All dimensions are in millimetres; flare is added on each side of the opening. Gridfinity flare is calculated from height for a 43° overhang from vertical, with the insert down on the build plate. The 4.75 mm insert follows the Gridfinity foot's stepped profile, with an adjustable 0.35 mm default clearance per side. Print a fit sample: the lip fit and support-free printing have not been physically verified.
 
 Install Python dependencies, OpenSCAD and Blender, then run:
 
@@ -138,7 +140,7 @@ The build generates production geometry, A4 SVG and PDF drawings, studio images 
 
 ## Parts
 
-Choose a [Gridfinity, circular or rounded rectangular funnel](parts_funnels/). Each is a single printable part. The legacy definitions have been migrated from the previous YAML; their new standalone geometry approximates the old OOBB geometry and has not been verified as an exact match.
+Choose a [Gridfinity, circular or rounded rectangular funnel](parts/). Each is a single printable part. The legacy definitions have been migrated from the previous YAML; their new standalone geometry approximates the old OOBB geometry and has not been verified as an exact match.
 
 ## Assembly
 
@@ -146,11 +148,11 @@ No assembly is required.
 '''
 
 def write_navigation(items):
-    nav = ROOT / 'navigation_funnels'
+    nav = ROOT / 'navigation_oobb'
     nav.mkdir(exist_ok=True)
     groups = sorted({item['type'] for item in items})
     links = '\n'.join(f'- [{kind.replace("_", " ").title()}]({kind}/)' for kind in groups)
-    (nav / 'README.md').write_text('# Funnel catalogue\n\nChoose a funnel type.\n\n'+links+'\n', encoding='utf-8')
+    write_managed(nav / 'README.md', '# Funnel catalogue\n\nChoose a funnel type.\n\n'+links+'\n')
     for kind in groups:
         folder = nav / kind; folder.mkdir(exist_ok=True)
         choices = [item for item in items if item['type'] == kind]
@@ -172,7 +174,7 @@ def write_navigation(items):
                 selected = [item for item in group if (taxonomy(item)['name'] or '_unnamed') == n]
                 lines = []
                 for item in selected:
-                    target = os.path.relpath(ROOT/'parts_funnels'/part_id(item), leaf).replace('\\','/') + '/'
+                    target = os.path.relpath(ROOT/'parts'/part_id(item), leaf).replace('\\','/') + '/'
                     lines.append(f'- [{part_id(item).replace("_", " ").title()}]({target})')
                 (leaf/'README.md').write_text(f'# {"No taxonomy name" if n == "_unnamed" else n.replace("_", " ").title()}\n\n[Back](../)\n\n'+'\n'.join(lines)+'\n', encoding='utf-8')
 
@@ -185,7 +187,7 @@ def main(items=None):
     jobs, entries = [], []
     for item in items:
         name = part_id(item)
-        folder = ROOT / 'parts_funnels' / name
+        folder = ROOT / 'parts' / name
         source, image = folder / '3dpr.stl', folder / '3dpr_presentation.png'
         if not source.is_file(): raise SystemExit(f'Missing {source}; run python action_make_all.py first')
         mesh = trimesh.load_mesh(source)

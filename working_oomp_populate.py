@@ -5,7 +5,7 @@ from funnel_config import ROOT, load, part_id, taxonomy
 
 def main(output=None, config=None, **kwargs):
     items = load(config) if config else load()
-    root = Path(output) if output else ROOT / 'parts_funnels'
+    root = Path(output) if output else ROOT / 'parts'
     for item in items:
         folder = root / part_id(item)
         folder.mkdir(parents=True, exist_ok=True)

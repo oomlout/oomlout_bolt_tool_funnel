@@ -1,0 +1,13 @@
+name: gridfinity_1x1
+type: gridfinity
+grid_x: 1
+grid_y: 1
+height: 25
+wall: 1.6
+clearance: 0.35
+flare: 23.21
+part_id: gridfinity_1x1
+taxonomy:
+  type: gridfinity
+  size: 1x1
+  name: null
