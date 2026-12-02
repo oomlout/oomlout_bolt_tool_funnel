@@ -1,0 +1,13 @@
+name: test
+type: gridfinity
+grid_x: 5
+grid_y: 1
+height: 25
+wall: 1.6
+clearance: 0.35
+flare: 23.21
+part_id: gridfinity_5x1_test
+taxonomy:
+  type: gridfinity
+  size: 5x1
+  name: null

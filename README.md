@@ -13,7 +13,7 @@ This is an entirely AI-generated coding project. The generated outputs are inclu
 
 ## Details
 
-The catalogue contains 25 definitions. Browse [funnels by type](navigation_oobb/), then by Gridfinity size and optional taxonomy name. Gridfinity part names include the grid size; a design's YAML record name remains stable when its dimensions change. All dimensions are in millimetres; flare is added on each side of the opening. Gridfinity flare is calculated from height for a 43° overhang from vertical, with the insert down on the build plate. The 4.75 mm insert follows the Gridfinity foot's stepped profile, with an adjustable 0.35 mm default clearance per side. Print a fit sample: the lip fit and support-free printing have not been physically verified.
+The catalogue contains 26 definitions. Browse [funnels by type](navigation_oobb/), then by Gridfinity size and optional taxonomy name. Gridfinity part names include the grid size; a design's YAML record name remains stable when its dimensions change. All dimensions are in millimetres; flare is added on each side of the opening. Gridfinity flare is calculated from height for a 43° overhang from vertical, with the insert down on the build plate. The 4.75 mm insert follows the Gridfinity foot's stepped profile, with an adjustable 0.35 mm default clearance per side. Print a fit sample: the lip fit and support-free printing have not been physically verified.
 
 Install Python dependencies, OpenSCAD and Blender, then run:
 

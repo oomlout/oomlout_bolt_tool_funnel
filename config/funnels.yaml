@@ -193,3 +193,11 @@ funnels:
   height: 25
   tube_height: 25
   wall: 1
+- name: test
+  type: gridfinity
+  grid_x: 5
+  grid_y: 1
+  height: 25
+  wall: 1.6
+  clearance: 0.35
+  flare: 23.21

@@ -400,6 +400,22 @@
       "sheet_version": 2,
       "key": "2531c5fc5fd71a4bfd31a479a25fe86f2965fa2451e873ff7bc3f611f08d0af6",
       "image_sha256": "eb64b129577ddf482acfea70c3fe351d4c632ca2b6cd74a6b446fccc7c942090"
+    },
+    {
+      "id": "gridfinity_5x1_test",
+      "source": "parts/gridfinity_5x1_test/3dpr.stl",
+      "source_sha256": "c788ba9bdfcac5e01bd790158983d507c530c8376a03b7193d01c777b601e8a7",
+      "image": "parts/gridfinity_5x1_test/3dpr_presentation.png",
+      "dimensions_mm": [
+        255.22,
+        87.22,
+        29.75
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "31f2e047e608de3965a78506e5de6ec98c946407d3e5e9446d8f80ab9546c5af",
+      "image_sha256": "cf76630b3ffc32308f4769e4f45b24ac085c635a0efe083d56c1142a4a2413bf"
     }
   ]
 }
