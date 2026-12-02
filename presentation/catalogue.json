@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "renders": [
+    {
+      "id": "gridfinity_1x1",
+      "source": "parts_funnels/gridfinity_1x1/3dpr.stl",
+      "source_sha256": "e58f4e7ed2799ef8a587b1ffdee360f6501637e237300090dcc3cf66296e1e4e",
+      "image": "parts_funnels/gridfinity_1x1/3dpr_presentation.png",
+      "dimensions_mm": [
+        60.5,
+        60.5,
+        29.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "89bdd4b6df851b36d84fae9897b366b54e090981b13557e2895616f3021a8957",
+      "image_sha256": "67de9a823015596acf60abfe587eea75d2184bfb93657ee4dbd64e2aebbd5659"
+    },
+    {
+      "id": "gridfinity_2x1",
+      "source": "parts_funnels/gridfinity_2x1/3dpr.stl",
+      "source_sha256": "20ca2efef94f1424c23acada6aa6d255df779795f42d681ef992dfface59a7e9",
+      "image": "parts_funnels/gridfinity_2x1/3dpr_presentation.png",
+      "dimensions_mm": [
+        102.5,
+        60.5,
+        29.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "44621f7f0c5faf02bc8e5536000a398c879e39f87af1e71dfca6b2a933ba3ffe",
+      "image_sha256": "916e4ac0f41d31ede207f699f9d5faf9d493b86e161b112761d3b25b350dda6b"
+    },
+    {
+      "id": "gridfinity_2x2",
+      "source": "parts_funnels/gridfinity_2x2/3dpr.stl",
+      "source_sha256": "6a04122e377aa1531864e8a4eba1fb6dca160be4e6911fbc0baf35547b7819de",
+      "image": "parts_funnels/gridfinity_2x2/3dpr_presentation.png",
+      "dimensions_mm": [
+        108.5,
+        108.5,
+        34.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "0e1d19458ac1fd6a43119e4492722e83ac654cd0f353a88c6fdfd479cbe5e06e",
+      "image_sha256": "9528fd6cb2d8710e46060cb1418f8685d8daae585b21cfa9391189079b3d392c"
+    },
+    {
+      "id": "general_circle",
+      "source": "parts_funnels/general_circle/3dpr.stl",
+      "source_sha256": "aa41670623966040d670c27268404f168719550da3b08f823c7adf56b1ae38d0",
+      "image": "parts_funnels/general_circle/3dpr_presentation.png",
+      "dimensions_mm": [
+        90.0,
+        90.0,
+        45.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "2fe647b86943c40ddc867e7791c29a9894e099d0c918d0e659fd6690002ac2ff",
+      "image_sha256": "d3dc0576a4b0b2e35bd318fe446890152fa93d276222ab6a73173447de7beaf8"
+    },
+    {
+      "id": "general_rectangle",
+      "source": "parts_funnels/general_rectangle/3dpr.stl",
+      "source_sha256": "1e134edf151d4ba6336edbed5e64c0d39bc3d31993533806854c8ee0a29e9e2f",
+      "image": "parts_funnels/general_rectangle/3dpr_presentation.png",
+      "dimensions_mm": [
+        90.0,
+        80.0,
+        45.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "70d4a58f2745f8cbbb9b8aec2c59b86cead5134b5c434c123e93c8ea5b089cd8",
+      "image_sha256": "20045c851f77268e2d3880a331a6cb02af3edcf6a6ec67b3189f3b0964927052"
+    },
+    {
+      "id": "legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam",
+      "source": "parts_funnels/legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam/3dpr.stl",
+      "source_sha256": "825dfda911ab33fbc5a9a1caaa8d903d8018f2c4bf0ae2abf060ab9b6d74e7e8",
+      "image": "parts_funnels/legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam/3dpr_presentation.png",
+      "dimensions_mm": [
+        145.0,
+        145.0,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "b56a4c0bba1677eafb255a68725d776ac8df5032672d90408dea13c41df248e4",
+      "image_sha256": "785dd0321d23ce431c5beea51782ae01f17ec009348e05a534c8a97a6f827d6d"
+    },
+    {
+      "id": "legacy_02",
+      "source": "parts_funnels/legacy_02/3dpr.stl",
+      "source_sha256": "f82758c84076f048116032d262d449fa0e972ebbec8ae2899bfc384236e59cc2",
+      "image": "parts_funnels/legacy_02/3dpr_presentation.png",
+      "dimensions_mm": [
+        110.0,
+        110.0,
+        40.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "3faa254f9b9265d17663676f8be4e9bd176219fda3f5a8ec6ecba5a5493f0951",
+      "image_sha256": "39807e1fdff9255e75d36bd3a9b2c96980c5ec9e0799c93a5086652f21b35618"
+    },
+    {
+      "id": "legacy_03",
+      "source": "parts_funnels/legacy_03/3dpr.stl",
+      "source_sha256": "f82758c84076f048116032d262d449fa0e972ebbec8ae2899bfc384236e59cc2",
+      "image": "parts_funnels/legacy_03/3dpr_presentation.png",
+      "dimensions_mm": [
+        110.0,
+        110.0,
+        40.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "b696d3f3a148d1ed2a40e42d18420f39187dda0faa80d20fa4a76c7b4e3b6c11",
+      "image_sha256": "09829c11c337ba78eba60534850f1678f786c714541978734169c8298fdb92b3"
+    },
+    {
+      "id": "legacy_04_toner_cartridge_funnel",
+      "source": "parts_funnels/legacy_04_toner_cartridge_funnel/3dpr.stl",
+      "source_sha256": "b4e27de6710e6f092c30014d40309a337b501bcfcfacd178da2b1e7c98794d18",
+      "image": "parts_funnels/legacy_04_toner_cartridge_funnel/3dpr_presentation.png",
+      "dimensions_mm": [
+        225.0,
+        225.0,
+        95.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "fbc53fcbfdf4347ca7eb19895e3d3bda16dcdb45edf04e0d2c2fbf393725a9e3",
+      "image_sha256": "750e0a04c5ed82c21d7521b7abf0fb1f259e1522678fdd6550b726be522ef214"
+    },
+    {
+      "id": "legacy_05_toner_cartridge_jar_fill_funnel",
+      "source": "parts_funnels/legacy_05_toner_cartridge_jar_fill_funnel/3dpr.stl",
+      "source_sha256": "ffc6f47508de1ea039c6dd95e49e79b0ecb15a344b06838764c5d8ce79b2c336",
+      "image": "parts_funnels/legacy_05_toner_cartridge_jar_fill_funnel/3dpr_presentation.png",
+      "dimensions_mm": [
+        220.0,
+        220.0,
+        95.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "c951c68c5b09f9bc1f467e8f011729a3f2cdbf8af72c75ad2ddb9d630ac81b02",
+      "image_sha256": "b9f9f35590a4ecd1e16acff5ebe03995fabde81bfd3649f9927283757fd32ad4"
+    },
+    {
+      "id": "legacy_06_toner_cartridge_funnel_small_bottle",
+      "source": "parts_funnels/legacy_06_toner_cartridge_funnel_small_bottle/3dpr.stl",
+      "source_sha256": "45e18f9f766e56e2865b06ef36ca0d00131f9fa67678f677e998bc495fa18554",
+      "image": "parts_funnels/legacy_06_toner_cartridge_funnel_small_bottle/3dpr_presentation.png",
+      "dimensions_mm": [
+        55.0,
+        55.0,
+        35.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "2d1314f76aa79f30d7ef3a2b4b5635be331811d90f4019e7958ddcedca73467e",
+      "image_sha256": "338846343177117354b4b91c8c594367331d33bf6c5697d9a385fec3d9176bf7"
+    },
+    {
+      "id": "legacy_07",
+      "source": "parts_funnels/legacy_07/3dpr.stl",
+      "source_sha256": "4d55a72a3119dc857323838f57523d2d1ab17dabae3649ec105ea8446ad49d9c",
+      "image": "parts_funnels/legacy_07/3dpr_presentation.png",
+      "dimensions_mm": [
+        170.0,
+        170.0,
+        70.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "9b06efa0c99678ead36bffcffaf10fd8715d0da32fd5ff297a95ba6d9fc0bdec",
+      "image_sha256": "dfa9574cf6be4cf8b7e64b246f8909beafdca1704ac56947d160b1fd78e0a5ff"
+    },
+    {
+      "id": "legacy_08",
+      "source": "parts_funnels/legacy_08/3dpr.stl",
+      "source_sha256": "6ffa560b277a7a843ea39fed1cfc8a13c72e097f34837ef4aa3b7a1e5236db6d",
+      "image": "parts_funnels/legacy_08/3dpr_presentation.png",
+      "dimensions_mm": [
+        155.0,
+        155.0,
+        75.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "a4689fce1f59944c16cdd748f13297be8f0f146eae2292cee4fbc1949050fb1c",
+      "image_sha256": "2ba53f6b6acec9154b92836f8026ef325ab25287f68fee72c43e939335058259"
+    },
+    {
+      "id": "legacy_09",
+      "source": "parts_funnels/legacy_09/3dpr.stl",
+      "source_sha256": "1e6d0d9e92cd1990b9c2720b08a4edfb2dde61a4ccc52a9e77d77b95ba2b7b6f",
+      "image": "parts_funnels/legacy_09/3dpr_presentation.png",
+      "dimensions_mm": [
+        225.0,
+        175.0,
+        120.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "0d5ef898989dee15c5fdbf1eeadcd689ca9a2de258b7f36a3872839f6a5cd4c0",
+      "image_sha256": "1441f20b2ebf03a2766ff9aece56ca03120def67eaeda9a391572325d27d0b66"
+    },
+    {
+      "id": "legacy_10",
+      "source": "parts_funnels/legacy_10/3dpr.stl",
+      "source_sha256": "704435968c02a6986d3767c6228927ee0fd01ac4cf134bc1859f514f4ca964c4",
+      "image": "parts_funnels/legacy_10/3dpr_presentation.png",
+      "dimensions_mm": [
+        225.0,
+        175.0,
+        120.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "b946912e9e333778360c82489da8eea6033ec92ec74dd7f61001a238609b3e05",
+      "image_sha256": "00d2ad024280978e7d0519b6af752dd65de2cb3b1895cfeba70efc3e10ab67e5"
+    },
+    {
+      "id": "legacy_11_cereal_funnel",
+      "source": "parts_funnels/legacy_11_cereal_funnel/3dpr.stl",
+      "source_sha256": "6d959a394d5d7a57f1addf6d205911a4a8ddd925d8b29bd8e9edfb9fae69af73",
+      "image": "parts_funnels/legacy_11_cereal_funnel/3dpr_presentation.png",
+      "dimensions_mm": [
+        230.0,
+        185.0,
+        80.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "28065f70c93ba4b95cc2a2375f0739db2986765f2005cb1ec29b6c8bde022964",
+      "image_sha256": "38f1f9037b3d7aa8ccf702d362aec2848084321deaa1ee9f0b826f323517df13"
+    },
+    {
+      "id": "legacy_12_oobb_funnel_3_width_3_height",
+      "source": "parts_funnels/legacy_12_oobb_funnel_3_width_3_height/3dpr.stl",
+      "source_sha256": "e1d8a728f2b16f0506484d7b31f2ee3242c81b48c7ff0441caff657ad0353f8b",
+      "image": "parts_funnels/legacy_12_oobb_funnel_3_width_3_height/3dpr_presentation.png",
+      "dimensions_mm": [
+        100.0,
+        100.0,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "5f8dae2b35a62e3408cdffdc8751fb72d3269917143bd1f6fefd72c38763b1a8",
+      "image_sha256": "9b45fc2d20175a855ef00a910fa4517fd3d585d1398b64855d11ba3b3df77aeb"
+    },
+    {
+      "id": "legacy_13_oobb_funnel_2_width_2d5_height",
+      "source": "parts_funnels/legacy_13_oobb_funnel_2_width_2d5_height/3dpr.stl",
+      "source_sha256": "c70001694fb1fd4f009926ff9ee7fe7daf4f76a6161dcb7670d0c92d12c00b7b",
+      "image": "parts_funnels/legacy_13_oobb_funnel_2_width_2d5_height/3dpr_presentation.png",
+      "dimensions_mm": [
+        85.0,
+        92.5,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "c8546439593e3cf647cab5d36f5d655541cc8e19753a01ec829cc8dfe132fcf0",
+      "image_sha256": "69e3658b6b1f584a03aba5f023898c5480c43aa609bcca9d0438509f90bb01aa"
+    },
+    {
+      "id": "legacy_14_oobb_funnel_4_width_2d5_height",
+      "source": "parts_funnels/legacy_14_oobb_funnel_4_width_2d5_height/3dpr.stl",
+      "source_sha256": "d271dbb14eab21cfbd3b707f02c846591cd6c6c0d974ff2563fa3ac2c1930653",
+      "image": "parts_funnels/legacy_14_oobb_funnel_4_width_2d5_height/3dpr_presentation.png",
+      "dimensions_mm": [
+        115.0,
+        92.5,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "17b852137837d3e3303b384a7eeed69b56aaca88333990524f30f8240d371d3d",
+      "image_sha256": "525afde30792009cb7c1c77b3cd383867d2cef11e978ebed8d43c8add0a90d20"
+    },
+    {
+      "id": "legacy_15_oobb_funnel_4_width_2_height",
+      "source": "parts_funnels/legacy_15_oobb_funnel_4_width_2_height/3dpr.stl",
+      "source_sha256": "117e57245505bb4f4c986b416153d13377a054bb8c484e59f9d3c5921a61b156",
+      "image": "parts_funnels/legacy_15_oobb_funnel_4_width_2_height/3dpr_presentation.png",
+      "dimensions_mm": [
+        115.0,
+        85.0,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "f409662090b7480e5c7d33891e43a1a4fdf55c570e6fd9d23fed2a67743d7e49",
+      "image_sha256": "615035c1642f127b2c3bd400cfaba1aa6b3bac72c7848c27b6c1560af29a9954"
+    },
+    {
+      "id": "legacy_16_oobb_funnel_3_width_2d5_height",
+      "source": "parts_funnels/legacy_16_oobb_funnel_3_width_2d5_height/3dpr.stl",
+      "source_sha256": "e5c9005d86918754207460a5fd69558a73d97bf42fe60ccb7a464da3070ef3bf",
+      "image": "parts_funnels/legacy_16_oobb_funnel_3_width_2d5_height/3dpr_presentation.png",
+      "dimensions_mm": [
+        100.0,
+        92.5,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "04ddeff2789430dd206a8c4473e48839eaba69cf1a12d8be4a5669162ef3a1cb",
+      "image_sha256": "a0a120367023842e214978988d821108a62f5636c5cfb84b81fa39e5caba54d7"
+    },
+    {
+      "id": "legacy_17_oobb_funnel_5_width_2d5_height",
+      "source": "parts_funnels/legacy_17_oobb_funnel_5_width_2d5_height/3dpr.stl",
+      "source_sha256": "71bb6e6400e12dd62a3a75cff32d3f5ed207b6f1ad06c6a51e607b7eb812b47f",
+      "image": "parts_funnels/legacy_17_oobb_funnel_5_width_2d5_height/3dpr_presentation.png",
+      "dimensions_mm": [
+        130.0,
+        92.5,
+        50.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "2531c5fc5fd71a4bfd31a479a25fe86f2965fa2451e873ff7bc3f611f08d0af6",
+      "image_sha256": "eb64b129577ddf482acfea70c3fe351d4c632ca2b6cd74a6b446fccc7c942090"
+    }
+  ]
+}

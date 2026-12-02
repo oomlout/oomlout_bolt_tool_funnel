@@ -1,0 +1,5 @@
+# Keep generated meshes and render provenance byte-for-byte reproducible.
+*.stl binary
+*.png binary
+*.pdf binary
+*.py text eol=lf

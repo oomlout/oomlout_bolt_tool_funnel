@@ -1,0 +1,7 @@
+name: legacy_06_toner_cartridge_funnel_small_bottle
+type: circle
+bottom_radius: 7.5
+flare: 20.0
+height: 20
+tube_height: 15
+wall: 2

@@ -1,0 +1,75 @@
+"""Validated, YAML-backed funnel definitions shared by generation and the UI."""
+from pathlib import Path
+import math
+import os
+import re
+import tempfile
+import yaml
+
+ROOT = Path(__file__).resolve().parent
+CONFIG = ROOT / 'config' / 'funnels.yaml'
+SCHEMAS = {
+    'circle': {'bottom_radius': 15, 'flare': 30, 'height': 30, 'tube_height': 15, 'wall': 1.6},
+    'rounded_rectangle': {'bottom_width': 40, 'bottom_length': 30, 'flare': 25, 'height': 30, 'tube_height': 15, 'wall': 1.6},
+    'gridfinity': {'grid_x': 1, 'grid_y': 1, 'flare': 12, 'height': 25, 'wall': 1.6, 'clearance': 0.35},
+}
+
+def validate(item):
+    if not isinstance(item, dict):
+        raise ValueError('Each funnel must be a mapping')
+    name, kind = item.get('name'), item.get('type')
+    if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9]+(?:_[a-z0-9]+)*', name) or len(name) > 80:
+        raise ValueError('Name must use lowercase letters, numbers and underscores')
+    if name in {'con', 'prn', 'aux', 'nul', *(f'com{i}' for i in range(1, 10)), *(f'lpt{i}' for i in range(1, 10))}:
+        raise ValueError('Name is reserved by Windows')
+    if kind not in SCHEMAS:
+        raise ValueError('Unknown funnel type')
+    if set(item) != {'name', 'type', *SCHEMAS[kind]}:
+        raise ValueError('Parameters do not match the selected type')
+    result = {'name': name, 'type': kind}
+    for key in SCHEMAS[kind]:
+        value = item[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise ValueError(f'{key} must be a finite number')
+        if key in ('grid_x', 'grid_y'):
+            if int(value) != value or not 1 <= value <= 6:
+                raise ValueError(f'{key} must be a whole number between 1 and 6')
+            value = int(value)
+        elif key == 'clearance':
+            if not 0.1 <= value <= 1:
+                raise ValueError('clearance must be between 0.1 and 1 mm')
+        elif not 0.3 <= value <= 300:
+            raise ValueError(f'{key} must be between 0.3 and 300 mm')
+        result[key] = value
+    if kind == 'circle' and result['wall'] >= result['bottom_radius']:
+        raise ValueError('Wall must be smaller than the bottom radius')
+    if kind == 'rounded_rectangle' and 2 * result['wall'] >= min(result['bottom_width'], result['bottom_length']):
+        raise ValueError('Wall is too thick for the opening')
+    if kind == 'rounded_rectangle' and min(result['bottom_width'], result['bottom_length']) <= 6:
+        raise ValueError('Rectangle dimensions must exceed 6 mm')
+    if kind == 'gridfinity' and result['wall'] > 3:
+        raise ValueError('Gridfinity wall must not exceed 3 mm')
+    return result
+
+def load(path=CONFIG):
+    data = yaml.safe_load(Path(path).read_text(encoding='utf-8'))
+    if not isinstance(data, dict) or not isinstance(data.get('funnels'), list):
+        raise ValueError('Config must contain a funnels list')
+    items = [validate(item) for item in data['funnels']]
+    if len({item['name'] for item in items}) != len(items):
+        raise ValueError('Funnel names must be unique')
+    return items
+
+def save(items, path=CONFIG):
+    items = [validate(item) for item in items]
+    if len({item['name'] for item in items}) != len(items):
+        raise ValueError('Funnel names must be unique')
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.tmp')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            yaml.safe_dump({'funnels': items}, f, sort_keys=False)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)

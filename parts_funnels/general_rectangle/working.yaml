@@ -1,0 +1,8 @@
+name: general_rectangle
+type: rounded_rectangle
+bottom_width: 40
+bottom_length: 30
+flare: 25
+height: 30
+tube_height: 15
+wall: 1.6

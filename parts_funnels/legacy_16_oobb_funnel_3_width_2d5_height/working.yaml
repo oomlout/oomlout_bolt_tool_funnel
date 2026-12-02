@@ -1,0 +1,8 @@
+name: legacy_16_oobb_funnel_3_width_2d5_height
+type: rounded_rectangle
+bottom_width: 40
+bottom_length: 32.5
+flare: 30.0
+height: 25
+tube_height: 25
+wall: 1

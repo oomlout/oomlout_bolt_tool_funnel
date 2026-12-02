@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-label="Dimensioned drawing of Legacy 12 Oobb Funnel 3 Width 3 Height">
+<style>text{font-family:Arial,sans-serif;fill:#243632;font-size:3px} .small{font-size:2.5px} .strong{font-weight:bold} .shape{fill:none;stroke:#153f3e;stroke-width:.6;stroke-linejoin:round} .hidden{stroke-dasharray:2 1;stroke:#647d77;stroke-width:.35} .dim{fill:none;stroke:#117b79;stroke-width:.3;marker-start:url(#a);marker-end:url(#a)} .rule{stroke:#9aaba6;stroke-width:.25}</style>
+<defs><marker id="a" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M 4 0 L 0 2 L 4 4" fill="none" stroke="#117b79" stroke-width=".6"/></marker></defs>
+<rect width="210" height="297" fill="#fff"/><text x="15" y="17" class="strong" style="font-size:3.8157894736842106px">Legacy 12 Oobb Funnel 3 Width 3 Height</text>
+<text x="15" y="24" class="small">FUNNEL WORKSHOP  /  DIMENSIONED DRAWING  /  ROUNDED_RECTANGLE</text><line class="rule" x1="15" y1="29" x2="195" y2="29"/>
+<text x="20" y="39" class="strong">TOP VIEW</text><text x="112" y="39" class="strong">CENTRE SECTION</text>
+<g class="shape"><rect x="22.0" y="57.0" width="68.0" height="68.0" rx="22.44"/><rect class="hidden" x="42.4" y="77.4" width="27.200000000000003" height="27.200000000000003" rx="2.04"/><path d="M 118.5 129.5 L 138.0 145.75 L 138.0 162 L 138.65 162 L 138.65 145.75 L 119.15 129.5 Z"/><path d="M 183.5 129.5 L 164.0 145.75 L 164.0 162 L 163.35 162 L 163.35 145.75 L 182.85 129.5 Z"/></g>
+<line class="dim" x1="22.0" y1="49.0" x2="90.0" y2="49.0"/><text x="56" y="47.0" text-anchor="middle">100 mm</text>
+<line class="dim" x1="15.0" y1="57.0" x2="15.0" y2="125.0"/><text x="13.0" y="91" text-anchor="middle" transform="rotate(-90 13.0 91)">100 mm</text>
+<line class="dim" x1="138.0" y1="168" x2="164.0" y2="168"/><text x="151" y="173" text-anchor="middle">40 mm</text>
+<line class="dim" x1="189" y1="129.5" x2="189" y2="162"/><text x="192" y="145.75" text-anchor="middle" transform="rotate(-90 192 145.75)">50 mm overall</text>
+<text x="20" y="185" class="small">Dashed outline: outside of the bottom projected through the top.</text><text x="20" y="191" class="small">Views independently scaled. Dimensions are nominal; all values are mm.</text>
+<line class="rule" x1="15" y1="201" x2="195" y2="201"/><text x="15" y="211" class="strong" style="font-size:4px">Dimensions and parameters</text>
+<text x="18" y="220">Top 100 × 100 mm  ·  Bottom 40 × 40 mm</text>
+<text x="18" y="230">bottom width: 40  ·  bottom length: 40  ·  flare: 30  ·  height: 25</text><text x="18" y="236">tube height: 25  ·  wall: 1</text><text x="18" y="258" class="small">Height above outlet: 25 mm  ·  Outlet / insert depth: 25 mm  ·  Wall: 1 mm</text>
+<line class="rule" x1="15" y1="276" x2="195" y2="276"/><text x="15" y="283" class="small">AI-generated CAD illustration. Errors possible. Physical fit not verified.</text><text x="195" y="289" text-anchor="end" class="small">A4  /  1 OF 1</text></svg>

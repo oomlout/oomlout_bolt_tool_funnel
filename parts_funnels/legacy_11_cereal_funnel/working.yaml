@@ -1,0 +1,8 @@
+name: legacy_11_cereal_funnel
+type: rounded_rectangle
+bottom_width: 100
+bottom_length: 55
+flare: 65.0
+height: 50
+tube_height: 30
+wall: 0.3

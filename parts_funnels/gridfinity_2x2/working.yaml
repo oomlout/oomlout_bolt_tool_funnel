@@ -1,0 +1,8 @@
+name: gridfinity_2x2
+type: gridfinity
+grid_x: 2
+grid_y: 2
+flare: 15
+height: 30
+wall: 1.6
+clearance: 0.35

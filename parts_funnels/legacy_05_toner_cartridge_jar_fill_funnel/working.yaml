@@ -1,0 +1,7 @@
+name: legacy_05_toner_cartridge_jar_fill_funnel
+type: circle
+bottom_radius: 37.5
+flare: 72.5
+height: 75
+tube_height: 20
+wall: 2

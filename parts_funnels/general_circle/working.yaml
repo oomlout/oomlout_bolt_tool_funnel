@@ -1,0 +1,7 @@
+name: general_circle
+type: circle
+bottom_radius: 15
+flare: 30
+height: 30
+tube_height: 15
+wall: 1.6

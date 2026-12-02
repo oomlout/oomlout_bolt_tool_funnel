@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+PyYAML>=6.0,<7
+Pillow>=10,<13
+trimesh>=4,<6
+CairoSVG>=2.7,<3

@@ -1,0 +1,7 @@
+name: legacy_02
+type: circle
+bottom_radius: 15.0
+flare: 40
+height: 30
+tube_height: 10
+wall: 1

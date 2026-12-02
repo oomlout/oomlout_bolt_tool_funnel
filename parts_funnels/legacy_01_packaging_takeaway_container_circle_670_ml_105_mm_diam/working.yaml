@@ -1,0 +1,7 @@
+name: legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam
+type: circle
+bottom_radius: 42.5
+flare: 30
+height: 30
+tube_height: 20
+wall: 2
