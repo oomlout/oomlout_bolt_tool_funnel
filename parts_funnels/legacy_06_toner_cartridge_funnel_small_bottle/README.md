@@ -11,7 +11,7 @@ A 3D-printable circle funnel. The illustration is generated from its printable m
 
 ## Details
 
-Part ID: `legacy_06_toner_cartridge_funnel_small_bottle`. [Part folder](./) · [Funnel catalogue](../../README.md)
+Part ID: `legacy_06_toner_cartridge_funnel_small_bottle`. Record name: `legacy_06_toner_cartridge_funnel_small_bottle`. Taxonomy: `circle`. [Part folder](./) · [Funnel catalogue](../../README.md)
 
 | Parameter | Value |
 | --- | --- |

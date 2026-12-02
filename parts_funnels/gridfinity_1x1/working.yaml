@@ -6,3 +6,8 @@ flare: 12
 height: 25
 wall: 1.6
 clearance: 0.35
+part_id: gridfinity_1x1
+taxonomy:
+  type: gridfinity
+  size: 1x1
+  name: null

@@ -28,19 +28,19 @@ document.querySelectorAll('.inline').forEach(box => {
     if (box.querySelector('input')) return;
     view.hidden = true;
     const editor = document.createElement('span'); editor.className = 'editor';
-    const input = document.createElement('input'); input.type = 'number'; input.step = 'any'; input.value = box.dataset.value; input.setAttribute('aria-label', box.dataset.field.replaceAll('_', ' '));
+    const input = document.createElement('input'); input.type = box.dataset.kind === 'text' ? 'text' : 'number'; if (input.type === 'number') input.step = 'any'; input.value = box.dataset.value; input.setAttribute('aria-label', box.dataset.field.replaceAll('_', ' '));
     const save = document.createElement('button'); save.type = 'button'; save.className = 'save'; save.setAttribute('aria-label', 'Save'); save.innerHTML = check;
     const cancel = document.createElement('button'); cancel.type = 'button'; cancel.setAttribute('aria-label', 'Cancel'); cancel.innerHTML = cross;
     editor.append(input, save, cancel); box.insertBefore(editor, status); input.focus(); input.select(); status.textContent = '';
     const close = () => { editor.remove(); view.hidden = false; view.focus(); };
     cancel.onclick = close;
     const commit = async () => {
-      if (!input.value || !input.checkValidity()) { status.textContent = 'Enter a valid number'; return; }
+      if ((input.type === 'number' && !input.value) || !input.checkValidity()) { status.textContent = 'Enter a valid value'; return; }
       save.disabled = cancel.disabled = input.disabled = true; status.textContent = 'Saving…';
       try {
-        const response = await fetch('/api/funnels/' + encodeURIComponent(box.dataset.name), {method:'PATCH', headers:{'Content-Type':'application/json','X-CSRF-Token':token}, body:JSON.stringify({field:box.dataset.field,value:Number(input.value)})});
+        const response = await fetch('/api/funnels/' + encodeURIComponent(box.dataset.name), {method:'PATCH', headers:{'Content-Type':'application/json','X-CSRF-Token':token}, body:JSON.stringify({field:box.dataset.field,value:input.type === 'number' ? Number(input.value) : input.value.trim()})});
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Save failed');
-        box.dataset.value = data[box.dataset.field]; view.querySelector('span').textContent = data[box.dataset.field]; close(); status.textContent = 'Saved';
+        box.dataset.value = data[box.dataset.field] ?? ''; view.querySelector('span').textContent = data[box.dataset.field] || (input.type === 'text' ? 'Add a name' : data[box.dataset.field]); box.closest('.card').querySelector('h3').textContent = data.part_id.replaceAll('_', ' '); close(); status.textContent = 'Saved';
       } catch (error) { status.textContent = error.message; save.disabled = cancel.disabled = input.disabled = false; input.focus(); }
     };
     save.onclick = commit; input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } if (e.key === 'Escape') close(); };
@@ -57,7 +57,7 @@ function showFields() {
 form.elements.type.addEventListener('change', showFields); showFields();
 form.addEventListener('submit', async e => {
   e.preventDefault(); const status = form.querySelector('.form-status'); status.textContent = 'Saving…';
-  const data = {name:form.elements.name.value, type:form.elements.type.value};
+  const data = {name:form.elements.name.value, type:form.elements.type.value, taxonomy_name:form.elements.taxonomy_name.value.trim()};
   Object.keys(schemas[data.type]).forEach(key => data[key] = Number(form.elements[key].value));
   let saved = false;
   const submit = form.querySelector('button[type=submit]'); submit.disabled = true;

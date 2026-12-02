@@ -11,7 +11,7 @@ A 3D-printable gridfinity funnel. The illustration is generated from its printab
 
 ## Details
 
-Part ID: `gridfinity_2x2`. [Part folder](./) · [Funnel catalogue](../../README.md)
+Part ID: `gridfinity_2x2`. Record name: `gridfinity_2x2`. Taxonomy: `gridfinity` / `2x2`. [Part folder](./) · [Funnel catalogue](../../README.md)
 
 | Parameter | Value |
 | --- | --- |

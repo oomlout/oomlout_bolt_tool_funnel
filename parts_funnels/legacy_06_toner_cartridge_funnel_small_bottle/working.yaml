@@ -5,3 +5,8 @@ flare: 20.0
 height: 20
 tube_height: 15
 wall: 2
+part_id: legacy_06_toner_cartridge_funnel_small_bottle
+taxonomy:
+  type: circle
+  size: null
+  name: null

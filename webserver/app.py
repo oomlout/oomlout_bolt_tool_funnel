@@ -4,7 +4,7 @@ import secrets
 import threading
 from urllib.parse import urlsplit
 from flask import Flask, abort, jsonify, render_template, request, session, send_from_directory
-from funnel_config import ROOT, SCHEMAS, load, save, validate
+from funnel_config import ROOT, SCHEMAS, load, save, validate, part_id
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('FUNNEL_SECRET_KEY') or secrets.token_hex(32)
@@ -29,8 +29,9 @@ def protect():
 def index():
     session.setdefault('csrf', secrets.token_urlsafe(32))
     items = load()
-    rendered = {item['name'] for item in items if (ROOT/'parts_funnels'/item['name']/'3dpr_presentation.png').is_file()}
-    return render_template('index.html', items=items, schemas=SCHEMAS, csrf=session['csrf'], rendered=rendered)
+    rendered = {item['name'] for item in items if (ROOT/'parts_funnels'/part_id(item)/'3dpr_presentation.png').is_file()}
+    identifiers = {item['name']: part_id(item) for item in items}
+    return render_template('index.html', items=items, schemas=SCHEMAS, csrf=session['csrf'], rendered=rendered, identifiers=identifiers)
 
 @app.post('/api/funnels')
 def create():
@@ -40,7 +41,7 @@ def create():
             items = load()
             items.append(item)
             save(items)
-        return jsonify(item), 201
+        return jsonify({**item, 'part_id': part_id(item)}), 201
     except (ValueError, TypeError) as exc:
         return jsonify(error=str(exc)), 400
 
@@ -55,24 +56,26 @@ def update(name):
             item = next((x for x in items if x['name'] == name), None)
             if item is None: abort(404)
             field = payload['field']
-            if field not in SCHEMAS[item['type']]: raise ValueError('This field cannot be edited')
+            if field not in SCHEMAS[item['type']] and field != 'taxonomy_name': raise ValueError('This field cannot be edited')
             item[field] = payload['value']
             item = validate(item)
             save(items)
-        return jsonify(item)
+        return jsonify({**item, 'part_id': part_id(item)})
     except (ValueError, TypeError) as exc:
         return jsonify(error=str(exc)), 400
 
 @app.get('/files/<name>/<filename>')
 def part_file(name, filename):
-    if filename not in ('3dpr.stl', '3dpr.scad', 'working.yaml', 'dimensioned.svg', 'dimensioned.pdf', '3dpr_presentation.png') or name not in {item['name'] for item in load()}:
+    item = next((item for item in load() if item['name'] == name), None)
+    if filename not in ('3dpr.stl', '3dpr.scad', 'working.yaml', 'dimensioned.svg', 'dimensioned.pdf', '3dpr_presentation.png') or item is None:
         abort(404)
-    return send_from_directory(ROOT / 'parts_funnels' / name, filename, as_attachment=True)
+    return send_from_directory(ROOT / 'parts_funnels' / part_id(item), filename, as_attachment=True)
 
 @app.get('/preview/<name>')
 def preview(name):
-    if name not in {item['name'] for item in load()}: abort(404)
-    return send_from_directory(ROOT / 'parts_funnels' / name, '3dpr_presentation.png')
+    item = next((item for item in load() if item['name'] == name), None)
+    if item is None: abort(404)
+    return send_from_directory(ROOT / 'parts_funnels' / part_id(item), '3dpr_presentation.png')
 
 @app.get('/api/build')
 def build_state():

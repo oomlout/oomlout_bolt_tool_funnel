@@ -11,7 +11,7 @@ A 3D-printable circle funnel. The illustration is generated from its printable m
 
 ## Details
 
-Part ID: `legacy_08`. [Part folder](./) · [Funnel catalogue](../../README.md)
+Part ID: `legacy_08`. Record name: `legacy_08`. Taxonomy: `circle`. [Part folder](./) · [Funnel catalogue](../../README.md)
 
 | Parameter | Value |
 | --- | --- |

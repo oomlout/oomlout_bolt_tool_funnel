@@ -1,0 +1,14 @@
+name: gridfinity_2x2_tall
+type: gridfinity
+taxonomy_name: tall
+grid_x: 2
+grid_y: 2
+flare: 22
+height: 50
+wall: 1.6
+clearance: 0.35
+part_id: gridfinity_2x2_tall
+taxonomy:
+  type: gridfinity
+  size: 2x2
+  name: tall

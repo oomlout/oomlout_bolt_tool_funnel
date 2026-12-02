@@ -5,3 +5,8 @@ flare: 30
 height: 30
 tube_height: 20
 wall: 2
+part_id: legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam
+taxonomy:
+  type: circle
+  size: null
+  name: null

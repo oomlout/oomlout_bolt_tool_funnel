@@ -11,7 +11,7 @@ A 3D-printable rounded rectangle funnel. The illustration is generated from its 
 
 ## Details
 
-Part ID: `legacy_10`. [Part folder](./) · [Funnel catalogue](../../README.md)
+Part ID: `legacy_10`. Record name: `legacy_10`. Taxonomy: `rounded_rectangle`. [Part folder](./) · [Funnel catalogue](../../README.md)
 
 | Parameter | Value |
 | --- | --- |

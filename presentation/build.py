@@ -2,6 +2,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -9,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from funnel_config import load
+from funnel_config import load, part_id, taxonomy
 from PIL import Image, ImageDraw, ImageFont
 import trimesh
 import yaml
@@ -45,7 +46,7 @@ def font(size, bold=False):
 def build_sheet(item, dimensions, folder):
     canvas = Image.new('RGB', (1600, 1000), '#f7f5f0')
     draw = ImageDraw.Draw(canvas)
-    title = item['name'].replace('_', ' ').title()
+    title = part_id(item).replace('_', ' ').title()
     draw.text((60, 40), title, font=font(38, True), fill='#212c2c')
     draw.text((60, 96), 'PRODUCTION MESH  /  SATIN TEAL PLA', font=font(19), fill='#4a5b5a')
     for i, (view, label) in enumerate((('angle', 'THREE-QUARTER VIEW'), ('top', 'TOP VIEW'))):
@@ -63,9 +64,11 @@ def build_sheet(item, dimensions, folder):
 
 def part_readme(item):
     kind = item['type'].replace('_', ' ')
-    rows = '\n'.join(f'| {key.replace("_", " ").capitalize()} | {value}{"" if key in ("grid_x", "grid_y") else " mm"} |' for key, value in item.items() if key not in ('name', 'type'))
+    identifier = part_id(item)
+    category = taxonomy(item)
+    rows = '\n'.join(f'| {key.replace("_", " ").capitalize()} | {value}{"" if key in ("grid_x", "grid_y") else " mm"} |' for key, value in item.items() if key not in ('name', 'type', 'taxonomy_name'))
     meta = yaml.safe_dump(item, sort_keys=False).rstrip()
-    return f'''# {item['name'].replace('_', ' ').title()}
+    return f'''# {identifier.replace('_', ' ').title()}
 
 AI-generated images and instructions. Errors possible.
 
@@ -73,11 +76,11 @@ AI-generated images and instructions. Errors possible.
 
 A 3D-printable {kind} funnel. The illustration is generated from its printable mesh.
 
-![Generated three-quarter and top views of {item['name']}](3dpr_presentation.png)
+![Generated three-quarter and top views of {identifier}](3dpr_presentation.png)
 
 ## Details
 
-Part ID: `{item['name']}`. [Part folder](./) · [Funnel catalogue](../../README.md)
+Part ID: `{identifier}`. Record name: `{item['name']}`. Taxonomy: `{category['type']}`{f" / `{category['size']}`" if category['size'] else ''}{f" / `{category['name']}`" if category['name'] else ''}. [Part folder](./) · [Funnel catalogue](../../README.md)
 
 | Parameter | Value |
 | --- | --- |
@@ -104,7 +107,7 @@ No assembly is required.
 
 def root_readme(items):
     example = next((item for item in items if item['name'] == 'gridfinity_1x1'), items[0] if items else None)
-    hero = (f"[![Generated views of {example['name']}](parts_funnels/{example['name']}/3dpr_presentation.png)](parts_funnels/{example['name']}/)" if example else 'No funnel definitions are configured yet.')
+    hero = (f"[![Generated views of {part_id(example)}](parts_funnels/{part_id(example)}/3dpr_presentation.png)](parts_funnels/{part_id(example)}/)" if example else 'No funnel definitions are configured yet.')
     return f'''# Parametric 3D-printable funnels
 
 AI-generated images and instructions. Errors possible.
@@ -119,7 +122,7 @@ This is an entirely AI-generated coding project. The generated outputs are inclu
 
 ## Details
 
-The catalogue contains {len(items)} definitions. Browse [funnels by type](navigation_funnels/). All dimensions are in millimetres; flare is added on each side of the bottom opening. Gridfinity versions have a 4 mm deep insert intended to fit at the bin's stacking lip. The default clearance is 0.35 mm per side. Check a physical print against your bin before relying on the fit.
+The catalogue contains {len(items)} definitions. Browse [funnels by type](navigation_funnels/), then by Gridfinity size and optional taxonomy name. Gridfinity part names include the grid size; a design's YAML record name remains stable when its dimensions change. All dimensions are in millimetres; flare is added on each side of the bottom opening. Gridfinity versions have a 4 mm deep insert intended to fit at the bin's stacking lip. The default clearance is 0.35 mm per side. Check a physical print against your bin before relying on the fit.
 
 Install Python dependencies, OpenSCAD and Blender, then run:
 
@@ -151,8 +154,27 @@ def write_navigation(items):
     for kind in groups:
         folder = nav / kind; folder.mkdir(exist_ok=True)
         choices = [item for item in items if item['type'] == kind]
-        listing = '\n'.join(f'- [{item["name"].replace("_", " ").title()}](../../parts_funnels/{item["name"]}/)' for item in choices)
-        (folder/'README.md').write_text(f'# {kind.replace("_", " ").title()} funnels\n\n[All funnel types](../)\n\n'+listing+'\n', encoding='utf-8')
+        if kind == 'gridfinity':
+            sizes = sorted({taxonomy(item)['size'] for item in choices}, key=lambda x: tuple(map(int, x.split('x'))))
+            listing = '\n'.join(f'- [{size}]({size}/)' for size in sizes)
+            (folder/'README.md').write_text('# Gridfinity funnels\n\n[All funnel types](../)\n\nChoose a grid size.\n\n'+listing+'\n', encoding='utf-8')
+            groupings = [(folder/size, [item for item in choices if taxonomy(item)['size']==size], size) for size in sizes]
+        else:
+            groupings = [(folder, choices, kind.replace('_', ' ').title())]
+        for parent, group, title in groupings:
+            parent.mkdir(exist_ok=True)
+            names = sorted({taxonomy(item)['name'] or '_unnamed' for item in group})
+            lines = '\n'.join(f'- [{"No taxonomy name" if n == "_unnamed" else n.replace("_", " ").title()}]({n}/)' for n in names)
+            back = '../' if kind == 'gridfinity' else '../'
+            (parent/'README.md').write_text(f'# {title} funnels\n\n[Back]({back})\n\nChoose a taxonomy name.\n\n'+lines+'\n', encoding='utf-8')
+            for n in names:
+                leaf = parent/n; leaf.mkdir(exist_ok=True)
+                selected = [item for item in group if (taxonomy(item)['name'] or '_unnamed') == n]
+                lines = []
+                for item in selected:
+                    target = os.path.relpath(ROOT/'parts_funnels'/part_id(item), leaf).replace('\\','/') + '/'
+                    lines.append(f'- [{part_id(item).replace("_", " ").title()}]({target})')
+                (leaf/'README.md').write_text(f'# {"No taxonomy name" if n == "_unnamed" else n.replace("_", " ").title()}\n\n[Back](../)\n\n'+'\n'.join(lines)+'\n', encoding='utf-8')
 
 def main(items=None):
     items = items if items is not None else load()
@@ -162,7 +184,7 @@ def main(items=None):
     previous = {entry['id']: entry for entry in old['renders']}
     jobs, entries = [], []
     for item in items:
-        name = item['name']
+        name = part_id(item)
         folder = ROOT / 'parts_funnels' / name
         source, image = folder / '3dpr.stl', folder / '3dpr_presentation.png'
         if not source.is_file(): raise SystemExit(f'Missing {source}; run python action_make_all.py first')
@@ -170,7 +192,7 @@ def main(items=None):
         if not mesh.is_watertight or len(mesh.split()) != 1 or mesh.volume <= 0:
             raise SystemExit(f'Invalid mesh: {source}')
         dimensions = [round(float(x), 2) for x in mesh.extents]
-        key = hashlib.sha256(json.dumps([sha(source), sha(WORKER), blender, item['name'], SHEET_VERSION], sort_keys=True).encode()).hexdigest()
+        key = hashlib.sha256(json.dumps([sha(source), sha(WORKER), blender, name, SHEET_VERSION], sort_keys=True).encode()).hexdigest()
         entry = {'id':name, 'source':source.relative_to(ROOT).as_posix(), 'source_sha256':sha(source), 'image':image.relative_to(ROOT).as_posix(), 'dimensions_mm':dimensions, 'renderer_sha256':sha(WORKER), 'blender':blender, 'sheet_version':SHEET_VERSION, 'key':key}
         cached = previous.get(name, {})
         good = False
@@ -192,9 +214,9 @@ def main(items=None):
         job_file.write_text(json.dumps(jobs), encoding='utf-8')
         subprocess.run(['blender', '-b', '--python', str(WORKER), '--', str(job_file)], check=True)
     for item, entry, image in entries:
-        if any(job['key'] == item['name'] for job in jobs):
+        if any(job['key'] == part_id(item) for job in jobs):
             tmp = image.with_suffix('.tmp.png')
-            build_sheet(item, entry['dimensions_mm'], WORK / item['name']).save(tmp)
+            build_sheet(item, entry['dimensions_mm'], WORK / part_id(item)).save(tmp)
             tmp.replace(image)
         entry['image_sha256'] = sha(image)
         write_managed(image.parent / 'README.md', part_readme(item))

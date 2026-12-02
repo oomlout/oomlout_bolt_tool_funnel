@@ -50,6 +50,54 @@
       "image_sha256": "9528fd6cb2d8710e46060cb1418f8685d8daae585b21cfa9391189079b3d392c"
     },
     {
+      "id": "gridfinity_1x1_tall",
+      "source": "parts_funnels/gridfinity_1x1_tall/3dpr.stl",
+      "source_sha256": "4bbe44d69361c02fd4403774ec6367ba19f7ea44ef64bb4161f83dbec4dd39b7",
+      "image": "parts_funnels/gridfinity_1x1_tall/3dpr_presentation.png",
+      "dimensions_mm": [
+        76.5,
+        76.5,
+        49.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "8950b0ec9dc5926727dfc44db08da8f2a69826077c72b467e2744eed91fe36c8",
+      "image_sha256": "c052992fc1e0df01f40af68f275839beb779c6bec715e6b0d5ac001f5fa33f83"
+    },
+    {
+      "id": "gridfinity_2x1_tall",
+      "source": "parts_funnels/gridfinity_2x1_tall/3dpr.stl",
+      "source_sha256": "3ac0c0ae1afb1c1daf35bb30f2c76fb7bc6a6d7307436fbf97e3c8c2ffd6734f",
+      "image": "parts_funnels/gridfinity_2x1_tall/3dpr_presentation.png",
+      "dimensions_mm": [
+        118.5,
+        76.5,
+        49.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "70d3f19688ba2ad60488063ab017218c95605bb3f5386b035357401a472084fe",
+      "image_sha256": "3301913b6b1c832163055cb6977e7322056631cd6897443240c8e7557089c6b8"
+    },
+    {
+      "id": "gridfinity_2x2_tall",
+      "source": "parts_funnels/gridfinity_2x2_tall/3dpr.stl",
+      "source_sha256": "4ad59e9e95f4280aa18f06fd927e14840d730ebccbc7f92256902a1319f2fc0c",
+      "image": "parts_funnels/gridfinity_2x2_tall/3dpr_presentation.png",
+      "dimensions_mm": [
+        122.5,
+        122.5,
+        54.0
+      ],
+      "renderer_sha256": "9970737f6272c0af4bbf631c89b1f92b1d2474340216e4b598ec1d91a1bf482d",
+      "blender": "Blender 5.2.2 LTS",
+      "sheet_version": 2,
+      "key": "45fae3b78dc7a3392feb7b97ce6e05fb68f34a16f3a5312524381dff9930781e",
+      "image_sha256": "d813ca5160c2d537e24ba1b70b109bc7602dbcdf18fd3856a517b0ebc4742ba7"
+    },
+    {
       "id": "general_circle",
       "source": "parts_funnels/general_circle/3dpr.stl",
       "source_sha256": "aa41670623966040d670c27268404f168719550da3b08f823c7adf56b1ae38d0",

@@ -5,3 +5,8 @@ flare: 70
 height: 50
 tube_height: 20
 wall: 1
+part_id: legacy_07
+taxonomy:
+  type: circle
+  size: null
+  name: null

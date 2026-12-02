@@ -6,3 +6,8 @@ flare: 30.0
 height: 25
 tube_height: 25
 wall: 1
+part_id: legacy_17_oobb_funnel_5_width_2d5_height
+taxonomy:
+  type: rounded_rectangle
+  size: null
+  name: null

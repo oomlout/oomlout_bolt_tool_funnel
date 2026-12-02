@@ -6,3 +6,8 @@ flare: 50.0
 height: 50
 tube_height: 70
 wall: 1.5
+part_id: legacy_10
+taxonomy:
+  type: rounded_rectangle
+  size: null
+  name: null

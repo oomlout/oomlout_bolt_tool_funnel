@@ -6,3 +6,8 @@ flare: 15
 height: 30
 wall: 1.6
 clearance: 0.35
+part_id: gridfinity_2x2
+taxonomy:
+  type: gridfinity
+  size: 2x2
+  name: null

@@ -2,6 +2,8 @@
 
 [All funnel types](../)
 
-- [Gridfinity 1X1](../../parts_funnels/gridfinity_1x1/)
-- [Gridfinity 2X1](../../parts_funnels/gridfinity_2x1/)
-- [Gridfinity 2X2](../../parts_funnels/gridfinity_2x2/)
+Choose a grid size.
+
+- [1x1](1x1/)
+- [2x1](2x1/)
+- [2x2](2x2/)

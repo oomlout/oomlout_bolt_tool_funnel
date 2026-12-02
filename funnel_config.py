@@ -14,6 +14,22 @@ SCHEMAS = {
     'gridfinity': {'grid_x': 1, 'grid_y': 1, 'flare': 12, 'height': 25, 'wall': 1.6, 'clearance': 0.35},
 }
 
+def part_id(item):
+    """Size-aware output identity while keeping the configured record name stable."""
+    name = item['name']
+    if item['type'] != 'gridfinity':
+        return name
+    base = f"gridfinity_{item['grid_x']}x{item['grid_y']}"
+    # Existing size-prefixed names remain stable, and a size edit replaces the
+    # old prefix instead of accumulating conflicting size labels.
+    suffix = re.sub(r'^gridfinity_[1-6]x[1-6](?:_|$)', '', name)
+    return base + ('_' + suffix if suffix else '')
+
+def taxonomy(item):
+    return {'type': item['type'],
+            'size': f"{item['grid_x']}x{item['grid_y']}" if item['type'] == 'gridfinity' else None,
+            'name': item.get('taxonomy_name') or None}
+
 def validate(item):
     if not isinstance(item, dict):
         raise ValueError('Each funnel must be a mapping')
@@ -24,9 +40,17 @@ def validate(item):
         raise ValueError('Name is reserved by Windows')
     if kind not in SCHEMAS:
         raise ValueError('Unknown funnel type')
-    if set(item) != {'name', 'type', *SCHEMAS[kind]}:
+    required = {'name', 'type', *SCHEMAS[kind]}
+    if not required <= set(item) or set(item) - required - {'taxonomy_name'}:
         raise ValueError('Parameters do not match the selected type')
     result = {'name': name, 'type': kind}
+    category = item.get('taxonomy_name', '')
+    if not isinstance(category, str) or (category and (len(category) > 60 or not re.fullmatch(r'[a-z0-9]+(?:_[a-z0-9]+)*', category))):
+        raise ValueError('Taxonomy name must use lowercase letters, numbers and underscores')
+    if category in {'con', 'prn', 'aux', 'nul', *(f'com{i}' for i in range(1, 10)), *(f'lpt{i}' for i in range(1, 10))}:
+        raise ValueError('Taxonomy name is reserved by Windows')
+    if category:
+        result['taxonomy_name'] = category
     for key in SCHEMAS[kind]:
         value = item[key]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -56,14 +80,18 @@ def load(path=CONFIG):
     if not isinstance(data, dict) or not isinstance(data.get('funnels'), list):
         raise ValueError('Config must contain a funnels list')
     items = [validate(item) for item in data['funnels']]
+    validate_unique(items)
+    return items
+
+def validate_unique(items):
     if len({item['name'] for item in items}) != len(items):
         raise ValueError('Funnel names must be unique')
-    return items
+    if len({part_id(item) for item in items}) != len(items):
+        raise ValueError('Funnel part names must be unique for their size')
 
 def save(items, path=CONFIG):
     items = [validate(item) for item in items]
-    if len({item['name'] for item in items}) != len(items):
-        raise ValueError('Funnel names must be unique')
+    validate_unique(items)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.tmp')

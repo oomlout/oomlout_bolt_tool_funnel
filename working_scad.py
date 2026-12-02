@@ -2,7 +2,7 @@
 from pathlib import Path
 import shutil
 import subprocess
-from funnel_config import ROOT, validate
+from funnel_config import ROOT, validate, part_id
 
 def scad(item):
     p = validate(item)
@@ -40,7 +40,7 @@ def main(items=None, output=None, generate_stl=True, **kwargs):
     if generate_stl and not shutil.which('openscad'):
         raise RuntimeError('OpenSCAD is required for STL generation; install it or use action_make_all_no_stl.py')
     for item in items if items is not None else load():
-        folder = root / item['name']
+        folder = root / part_id(item)
         folder.mkdir(parents=True, exist_ok=True)
         target = folder / '3dpr.scad'
         target.write_text(scad(item), encoding='utf-8')

@@ -6,3 +6,8 @@ flare: 25
 height: 30
 tube_height: 15
 wall: 1.6
+part_id: general_rectangle
+taxonomy:
+  type: rounded_rectangle
+  size: null
+  name: null

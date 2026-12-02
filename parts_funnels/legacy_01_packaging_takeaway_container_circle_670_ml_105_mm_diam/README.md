@@ -11,7 +11,7 @@ A 3D-printable circle funnel. The illustration is generated from its printable m
 
 ## Details
 
-Part ID: `legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam`. [Part folder](./) · [Funnel catalogue](../../README.md)
+Part ID: `legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam`. Record name: `legacy_01_packaging_takeaway_container_circle_670_ml_105_mm_diam`. Taxonomy: `circle`. [Part folder](./) · [Funnel catalogue](../../README.md)
 
 | Parameter | Value |
 | --- | --- |

@@ -1,7 +1,7 @@
 """A4 dimensioned vector drawings for funnel definitions."""
 from html import escape
 from pathlib import Path
-from funnel_config import ROOT, validate
+from funnel_config import ROOT, validate, part_id
 
 def dimensions(item):
     p = validate(item)
@@ -36,9 +36,9 @@ def drawing(item):
     ytop, yjoin, ybottom = 162-q['total_height']*sf, 162-q['tube']*sf, 162
     inner_t = (q['top_width']/2-q['wall'])*sf
     inner_b = (q['bottom_width']/2-q['wall'])*sf
-    title = escape(p['name'].replace('_',' ').title())
+    title = escape(part_id(p).replace('_',' ').title())
     title_size = max(3.1, min(6.5, 145/max(1,len(title))))
-    params = '  ·  '.join(f'{escape(k.replace("_", " "))}: {f(v)}' for k,v in p.items() if k not in ('name','type'))
+    params = '  ·  '.join(f'{escape(k.replace("_", " "))}: {f(v)}' for k,v in p.items() if k not in ('name','type','taxonomy_name'))
     # Wrap parameters into short, legible lines.
     groups=[]; line=''
     for part in params.split('  ·  '):
@@ -68,9 +68,17 @@ def main(items=None, output=None, **kwargs):
     import cairosvg
     root = Path(output) if output else ROOT / 'parts_funnels'
     for item in items if items is not None else load():
-        folder = root / item['name']; folder.mkdir(parents=True, exist_ok=True)
+        folder = root / part_id(item); folder.mkdir(parents=True, exist_ok=True)
         svg = drawing(item)
-        (folder/'dimensioned.svg').write_text(svg, encoding='utf-8')
-        cairosvg.svg2pdf(bytestring=svg.encode('utf-8'), write_to=str(folder/'dimensioned.pdf'))
+        svg_path, pdf_path = folder/'dimensioned.svg', folder/'dimensioned.pdf'
+        same_svg = svg_path.is_file() and svg_path.read_text(encoding='utf-8') == svg
+        valid_pdf = False
+        if pdf_path.is_file():
+            with pdf_path.open('rb') as f:
+                valid_pdf = f.read(5) == b'%PDF-'
+        if not same_svg:
+            svg_path.write_text(svg, encoding='utf-8')
+        if not same_svg or not valid_pdf:
+            cairosvg.svg2pdf(bytestring=svg.encode('utf-8'), write_to=str(pdf_path))
 
 if __name__ == '__main__': main()

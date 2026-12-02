@@ -13,7 +13,7 @@ This is an entirely AI-generated coding project. The generated outputs are inclu
 
 ## Details
 
-The catalogue contains 22 definitions. Browse [funnels by type](navigation_funnels/). All dimensions are in millimetres; flare is added on each side of the bottom opening. Gridfinity versions have a 4 mm deep insert intended to fit at the bin's stacking lip. The default clearance is 0.35 mm per side. Check a physical print against your bin before relying on the fit.
+The catalogue contains 25 definitions. Browse [funnels by type](navigation_funnels/), then by Gridfinity size and optional taxonomy name. Gridfinity part names include the grid size; a design's YAML record name remains stable when its dimensions change. All dimensions are in millimetres; flare is added on each side of the bottom opening. Gridfinity versions have a 4 mm deep insert intended to fit at the bin's stacking lip. The default clearance is 0.35 mm per side. Check a physical print against your bin before relying on the fit.
 
 Install Python dependencies, OpenSCAD and Blender, then run:
 

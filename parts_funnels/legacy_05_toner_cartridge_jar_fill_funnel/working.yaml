@@ -5,3 +5,8 @@ flare: 72.5
 height: 75
 tube_height: 20
 wall: 2
+part_id: legacy_05_toner_cartridge_jar_fill_funnel
+taxonomy:
+  type: circle
+  size: null
+  name: null

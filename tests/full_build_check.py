@@ -21,7 +21,7 @@ client = app.test_client()
 assert client.get('/').status_code == 200
 with client.session_transaction() as session: token = session['csrf']
 headers = {'X-CSRF-Token': token}
-record = {'name':'created_from_web','type':'gridfinity','grid_x':2,'grid_y':1,'flare':12,'height':25,'wall':1.6,'clearance':0.35}
+record = {'name':'created_from_web','type':'gridfinity','grid_x':2,'grid_y':1,'flare':12,'height':25,'wall':1.6,'clearance':0.35, 'taxonomy_name':'coffee'}
 server=make_server('127.0.0.1',0,app)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 try:
@@ -33,17 +33,26 @@ try:
         page.on('pageerror',lambda error: errors.append(str(error)))
         page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='networkidle')
         page.locator('input[name=name]').fill(record['name'])
+        page.locator('input[name=taxonomy_name]').fill(record['taxonomy_name'])
         page.locator('select[name=type]').select_option('gridfinity')
         page.locator('input[name=grid_x]').fill('2')
         page.locator('#create-form button[type=submit]').click()
         page.locator('h3').filter(has_text='created from web').wait_for(timeout=240000)
+        card=page.locator('.card').filter(has=page.locator('h3').filter(has_text='created from web'))
+        category=card.locator('[data-field=taxonomy_name]')
+        category.locator('.value').click()
+        category.locator('input').fill('coffee_bins')
+        category.locator('input').press('Enter')
+        category.locator('.status').get_by_text('Saved',exact=True).wait_for()
+        page.locator('#build').click()
+        page.locator('#build-status').get_by_text('Models, drawings and documentation generated.',exact=False).wait_for(timeout=240000)
         assert not errors, errors
         browser.close()
 finally:
     server.shutdown()
 state=client.get('/api/build').get_json()
 assert state['state']=='done', state
-folder=Path('parts_funnels/created_from_web')
+folder=Path('parts_funnels/gridfinity_2x1_created_from_web')
 for filename in ('working.yaml','3dpr.scad','3dpr.stl','dimensioned.svg','dimensioned.pdf','3dpr_presentation.png','README.md'):
     assert (folder/filename).is_file(), filename
 assert yaml.safe_load((folder/'working.yaml').read_text())['grid_x']==2
@@ -52,7 +61,9 @@ assert mesh.is_watertight and len(mesh.split())==1 and mesh.volume>0
 assert tuple(round(v,1) for v in mesh.extents)==(102.5,60.5,29.0)
 assert 'width="210mm" height="297mm"' in (folder/'dimensioned.svg').read_text()
 with Image.open(folder/'3dpr_presentation.png') as image: assert image.size==(1600,1000)
-assert 'created_from_web' in Path('navigation_funnels/gridfinity/README.md').read_text()
+assert 'gridfinity_2x1_created_from_web' in Path('navigation_funnels/gridfinity/2x1/coffee_bins/README.md').read_text()
+assert yaml.safe_load((folder/'working.yaml').read_text())['taxonomy']['name']=='coffee_bins'
+assert any(item['name']=='created_from_web' and item['taxonomy_name']=='coffee_bins' for item in yaml.safe_load(Path('config/funnels.yaml').read_text())['funnels'])
 assert 'dimensioned.pdf' in (folder/'README.md').read_text()
 assert client.get('/files/created_from_web/dimensioned.pdf').status_code==200
 assert client.get('/preview/created_from_web').status_code==200
