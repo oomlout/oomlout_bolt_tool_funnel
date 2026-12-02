@@ -7,6 +7,7 @@ from flask import Flask, abort, jsonify, render_template, request, session, send
 from funnel_config import ROOT, SCHEMAS, load, save, validate, part_id
 
 app = Flask(__name__)
+app.json.sort_keys = False
 app.secret_key = os.environ.get('FUNNEL_SECRET_KEY') or secrets.token_hex(32)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Strict', MAX_CONTENT_LENGTH=16384)
 lock = threading.Lock()
@@ -37,13 +38,20 @@ def index():
 def create():
     try:
         item = validate(request.get_json())
-        with lock:
-            items = load()
-            items.append(item)
-            save(items)
+        if not build_lock.acquire(blocking=False):
+            return jsonify(error='Generation is running; wait for it to finish before saving'), 409
+        try:
+            with lock:
+                items = load()
+                items.append(item)
+                save(items)
+        finally:
+            build_lock.release()
         return jsonify({**item, 'part_id': part_id(item)}), 201
     except (ValueError, TypeError) as exc:
         return jsonify(error=str(exc)), 400
+    except OSError as exc:
+        return jsonify(error=f'Unable to save configuration: {exc}'), 500
 
 @app.patch('/api/funnels/<name>')
 def update(name):
@@ -51,19 +59,26 @@ def update(name):
         payload = request.get_json()
         if not isinstance(payload, dict) or set(payload) != {'field', 'value'}:
             raise ValueError('Expected a field and value')
-        with lock:
-            items = load()
-            item = next((x for x in items if x['name'] == name), None)
-            if item is None: abort(404)
-            field = payload['field']
-            if field not in SCHEMAS[item['type']] and field != 'taxonomy_name': raise ValueError('This field cannot be edited')
-            if field == 'flare' and item['type'] == 'gridfinity': raise ValueError('Gridfinity flare is calculated from height')
-            item[field] = payload['value']
-            item = validate(item)
-            save(items)
+        if not build_lock.acquire(blocking=False):
+            return jsonify(error='Generation is running; wait for it to finish before saving'), 409
+        try:
+            with lock:
+                items = load()
+                item = next((x for x in items if x['name'] == name), None)
+                if item is None: abort(404)
+                field = payload['field']
+                if field not in SCHEMAS[item['type']] and field != 'taxonomy_name': raise ValueError('This field cannot be edited')
+                if field == 'flare' and item['type'] == 'gridfinity': raise ValueError('Gridfinity flare is calculated from height')
+                item[field] = payload['value']
+                item = validate(item)
+                save(items)
+        finally:
+            build_lock.release()
         return jsonify({**item, 'part_id': part_id(item)})
     except (ValueError, TypeError) as exc:
         return jsonify(error=str(exc)), 400
+    except OSError as exc:
+        return jsonify(error=f'Unable to save configuration: {exc}'), 500
 
 @app.get('/files/<name>/<filename>')
 def part_file(name, filename):
@@ -92,7 +107,7 @@ def build():
             import working
             working.run()
             build_status.update(state='done', message='Models generated')
-        except Exception as exc:
+        except (Exception, SystemExit) as exc:
             app.logger.exception('Generation failed')
             build_status.update(state='error', message=str(exc))
         finally:

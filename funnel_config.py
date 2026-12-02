@@ -5,6 +5,8 @@ import os
 import re
 import tempfile
 import yaml
+from ruamel.yaml import YAML
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / 'config' / 'funnels.yaml'
@@ -121,10 +123,33 @@ def save(items, path=CONFIG):
     validate_unique(items)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Update round-trip nodes rather than dumping fresh dictionaries: a user
+    # may maintain comments and formatting in this hand-editable configuration.
+    roundtrip = YAML()
+    roundtrip.preserve_quotes = True
+    if path.exists():
+        with path.open(encoding='utf-8') as stream:
+            document = roundtrip.load(stream)
+        if not isinstance(document, dict) or not isinstance(document.get('funnels'), list):
+            raise ValueError('Config must contain a funnels list')
+    else:
+        document = CommentedMap({'funnels': CommentedSeq()})
+    records = document['funnels']
+    existing = {record.get('name'): record for record in records if isinstance(record, dict)}
+    updated = []
+    for item in items:
+        record = existing.get(item['name'], CommentedMap())
+        for key in list(record):
+            if key not in item:
+                del record[key]
+        for key, value in item.items():
+            record[key] = value
+        updated.append(record)
+    records[:] = updated
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.tmp')
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as f:
-            yaml.safe_dump({'funnels': items}, f, sort_keys=False)
+            roundtrip.dump(document, f)
         os.replace(tmp, path)
     finally:
         if os.path.exists(tmp): os.unlink(tmp)

@@ -1,5 +1,8 @@
 import tempfile
 import math
+import time
+import json
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -8,6 +11,7 @@ import funnel_config
 import working
 import working_svg
 from webserver.app import app
+import webserver.app as webapp
 
 class FunnelTests(unittest.TestCase):
     def setUp(self):
@@ -28,6 +32,14 @@ class FunnelTests(unittest.TestCase):
         before = (folder/'dimensioned.pdf').read_bytes()
         working.run(config=self.path, output=Path(self.temp.name)/'parts', generate_stl=False)
         self.assertEqual((folder/'dimensioned.pdf').read_bytes(), before)
+        (folder/'dimensioned.pdf').write_bytes(b'%PDF-1.7\n')
+        (folder/'dimensioned.png').write_bytes(b'not a PNG')
+        working.run(config=self.path, output=Path(self.temp.name)/'parts', generate_stl=False)
+        self.assertIn(b'%%EOF', (folder/'dimensioned.pdf').read_bytes()[-2048:])
+        from PIL import Image
+        with Image.open(folder/'dimensioned.png') as image:
+            self.assertEqual(image.size, (1654, 2339))
+            image.verify()
     def test_validation_and_duplicate_names(self):
         with self.assertRaises(ValueError): funnel_config.validate({**self.items[0], 'grid_x': -1})
         with self.assertRaises(ValueError): funnel_config.save(self.items * 2, self.path)
@@ -35,6 +47,54 @@ class FunnelTests(unittest.TestCase):
         with self.assertRaises(ValueError): funnel_config.validate({**self.items[0], 'name': 'con'})
         with self.assertRaises(ValueError): funnel_config.validate({**self.items[0], 'taxonomy_name': '../unsafe'})
         with self.assertRaises(ValueError): funnel_config.save([self.items[0], {**self.items[0], 'name':'gridfinity_1x1_test_grid'}], self.path)
+    def test_saving_preserves_yaml_comments(self):
+        self.path.write_text('# catalogue note\nfunnels:\n  # funnel note\n  - name: test_grid # identity note\n    type: gridfinity\n    grid_x: 1\n    grid_y: 1\n    height: 25 # height note\n    wall: 1.6\n    clearance: 0.35\n', encoding='utf-8')
+        items = funnel_config.load(self.path)
+        items[0]['height'] = 31
+        items.append({**items[0], 'name':'second'})
+        funnel_config.save(items, self.path)
+        text = self.path.read_text(encoding='utf-8')
+        for note in ('# catalogue note', '# funnel note', '# identity note', '# height note'):
+            self.assertIn(note, text)
+        self.assertEqual([x['name'] for x in funnel_config.load(self.path)], ['test_grid', 'second'])
+        self.assertEqual(funnel_config.load(self.path)[0]['height'], 31)
+    def test_build_exit_reports_error_and_releases_lock(self):
+        import working
+        client = app.test_client()
+        client.get('/')
+        with client.session_transaction() as session: token = session['csrf']
+        with patch.object(working, 'run', side_effect=SystemExit('Blender is missing')), patch.object(app.logger, 'exception'):
+            response = client.post('/api/build', headers={'X-CSRF-Token':token})
+            self.assertEqual(response.status_code, 202)
+            deadline = time.monotonic() + 3
+            while webapp.build_lock.locked() and time.monotonic() < deadline:
+                time.sleep(.01)
+            self.assertFalse(webapp.build_lock.locked())
+            self.assertEqual(client.get('/api/build').get_json(), {'state':'error', 'message':'Blender is missing'})
+    def test_form_schema_and_save_errors(self):
+        client = app.test_client()
+        with patch('webserver.app.load', side_effect=lambda: funnel_config.load(self.path)):
+            page = client.get('/')
+            embedded = re.search(r'<script id="schemas" type="application/json">(.*?)</script>', page.get_data(as_text=True)).group(1)
+            self.assertEqual(set(json.loads(embedded)['gridfinity']), set(funnel_config.SCHEMAS['gridfinity']))
+            with client.session_transaction() as session: token = session['csrf']
+            with patch('webserver.app.save', side_effect=PermissionError('file is locked')):
+                response = client.patch('/api/funnels/test_grid', headers={'X-CSRF-Token':token}, json={'field':'height','value':35})
+            self.assertEqual(response.status_code, 500)
+            self.assertIn('file is locked', response.get_json()['error'])
+    def test_edits_are_rejected_while_generation_is_running(self):
+        client = app.test_client()
+        with patch('webserver.app.load', side_effect=lambda: funnel_config.load(self.path)), patch('webserver.app.save', side_effect=lambda items: funnel_config.save(items, self.path)):
+            client.get('/')
+            with client.session_transaction() as session: token = session['csrf']
+            self.assertTrue(webapp.build_lock.acquire(blocking=False))
+            try:
+                headers = {'X-CSRF-Token':token}
+                self.assertEqual(client.patch('/api/funnels/test_grid', headers=headers, json={'field':'height','value':35}).status_code, 409)
+                self.assertEqual(client.post('/api/funnels', headers=headers, json={**self.items[0], 'name':'second'}).status_code, 409)
+            finally:
+                webapp.build_lock.release()
+            self.assertEqual(funnel_config.load(self.path)[0]['height'], 25)
     def test_size_aware_name_and_taxonomy(self):
         item = {**self.items[0], 'taxonomy_name': 'coffee'}
         self.assertEqual(funnel_config.part_id(item), 'gridfinity_1x1_test_grid')

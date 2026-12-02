@@ -82,6 +82,7 @@ def drawing(item):
 def main(items=None, output=None, **kwargs):
     from funnel_config import load
     import cairosvg
+    from PIL import Image, UnidentifiedImageError
     root = Path(output) if output else ROOT / 'parts'
     for item in items if items is not None else load():
         folder = root / part_id(item); folder.mkdir(parents=True, exist_ok=True)
@@ -92,11 +93,24 @@ def main(items=None, output=None, **kwargs):
         if pdf_path.is_file():
             with pdf_path.open('rb') as f:
                 valid_pdf = f.read(5) == b'%PDF-'
+                if valid_pdf:
+                    f.seek(0, 2)
+                    size = f.tell()
+                    f.seek(max(0, size - 2048))
+                    valid_pdf = b'%%EOF' in f.read()
+        valid_png = False
+        if png_path.is_file():
+            try:
+                with Image.open(png_path) as image:
+                    valid_png = image.format == 'PNG' and image.size == (1654, 2339)
+                    image.verify()
+            except (OSError, ValueError, UnidentifiedImageError):
+                valid_png = False
         if not same_svg:
             svg_path.write_text(svg, encoding='utf-8')
         if not same_svg or not valid_pdf:
             cairosvg.svg2pdf(bytestring=svg.encode('utf-8'), write_to=str(pdf_path))
-        if not same_svg or not png_path.is_file():
+        if not same_svg or not valid_png:
             cairosvg.svg2png(bytestring=svg.encode('utf-8'), write_to=str(png_path), output_width=1654, output_height=2339)
 
 if __name__ == '__main__': main()
